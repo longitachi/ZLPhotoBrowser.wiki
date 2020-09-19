@@ -70,12 +70,12 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 #### 自定义图片资源
 ```
 // 与图片名字保持一致即可
-[ZLPhotoConfiguration default].customImageNames = @["zl_btn_selected"];
+[ZLPhotoConfiguration default].customImageNames = @[@"zl_btn_selected"];
 ``` 
 
 #### 自定义文案
 ```
-[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @["previewCamera": "拍照"];
+[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"拍照"];
 ``` 
 
 #### 支持light/dark mode颜色定义示例
