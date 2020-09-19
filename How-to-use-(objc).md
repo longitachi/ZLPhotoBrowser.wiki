@@ -2,6 +2,20 @@
 
 > 由于`ZLPhotoConfiguration`中单例方法名`default`与`oc`关键字冲突，所以不能使用点语法调用，必须使用`[ZLPhotoConfiguration default]`进行调用
 
+#### ZLPhotoConfiguration
+该类为框架配置类，可根据自己需要对各个参数进行配置
+```
+// example
+[ZLPhotoConfiguration default].allowSelectVideo = NO;
+```
+
+#### ZLPhotoThemeColorDeploy
+该类为框架各个控件颜色配置类，可根据自己需要进行自定义
+```
+// example
+[ZLPhotoConfiguration default].themeColorDeploy.thumbnailBgColor = UIColor.blackColor;
+```
+
 #### 快速选择
 ```
 ZLPhotoPreviewSheet *ac = [[ZLPhotoPreviewSheet alloc] init];
