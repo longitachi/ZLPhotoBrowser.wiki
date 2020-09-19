@@ -1,6 +1,20 @@
 在需要使用的地方添加
 `import ZLPhotoBrowser`
 
+#### ZLPhotoConfiguration
+该类为框架配置类，可根据自己需要对各个参数进行配置
+```
+// example
+ZLPhotoConfiguration.default().allowSelectVideo = false
+```
+
+#### ZLPhotoThemeColorDeploy
+该类为框架各个控件颜色配置类，可根据自己需要进行自定义
+```
+// example
+ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = .black
+```
+
 #### 快速选择
 ```
 let ac = ZLPhotoPreviewSheet()
@@ -77,6 +91,3 @@ if #available(iOS 13.0, *) {
     })
 }
 ```
-
-#### quickly
-asdljasldjlasd
