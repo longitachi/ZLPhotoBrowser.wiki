@@ -1,5 +1,4 @@
-ZLPhotoBrowser是一款轻量级高自定义化照片选择框架，支持预览/相册内拍照及录视频、拖拽/滑动选择，编辑裁剪图片/视频，支持多语言国际化等功能; A lightweight and pure Swift implemented library for select photos from album. Support select multiple photos, video, gif, livePhoto. Support edit image and crop video.
-预留给开发者的自定义参数约50多个，你可以根据自己日常开发中的需求进行配置，具体参数请参考`ZLPhotoConfiguration`，每个参数均有详细注释介绍
+ZLPhotoBrowser是一款轻量级高自定义化照片选择框架。预留给开发者的自定义参数约50多个，你可以根据自己日常开发中的需求进行配置，具体参数请参考`ZLPhotoConfiguration`，每个参数均有详细注释介绍
 
 ### Features
 - [x] 支持横竖屏
