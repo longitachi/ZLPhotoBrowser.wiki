@@ -1,1 +1,79 @@
-##
+非手动导入的话，在需要使用的地方添加 `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`
+
+> 由于`ZLPhotoConfiguration`中单例方法名`default`与`oc`关键字冲突，所以不能使用点语法调用，必须使用`[ZLPhotoConfiguration default]`进行调用
+
+#### 快速选择
+```
+ZLPhotoPreviewSheet *ac = [[ZLPhotoPreviewSheet alloc] init];
+ac.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+    // your code
+};
+[ac showPreviewWithAnimate:YES sender:self];
+``` 
+
+#### 直接进入相册选择
+```
+ZLPhotoPreviewSheet *ac = [[ZLPhotoPreviewSheet alloc] init];
+ac.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+    // your code
+};
+[ac showPhotoLibraryWithSender:self];
+``` 
+
+#### 调用自定义相机
+```
+let camera = ZLCustomCamera()
+camera.takeDoneBlock = { [weak self] (image, videoUrl) in
+    // your code
+}
+[self showDetailViewController:camera sender:nil];
+``` 
+
+#### 调用编辑图片
+> 由于`swift`中`OptionSet`不支持`@objc`标识符，所以`oc`不能自定义裁剪工具
+```
+ZLEditImageViewController *editVC = [[ZLEditImageViewController alloc] init];
+editVC.editFinishBlock = ^(UIImage * _Nonnull image, ZLEditImageModel * _Nonnull editModel) {
+    // your code
+};
+editVC.modalPresentationStyle = UIModalPresentationFullScreen;
+[vc showDetailViewController:editVC sender:nil];
+``` 
+
+#### 调用编辑视频
+```
+// 编辑本地视频
+NSURL *fileUrl = [NSURL fileURLWithPath:@"filePath"];
+AVAsset *avAsset = [AVAsset assetWithURL:fileUrl];
+ZLEditVideoViewController *editVC = [[ZLEditVideoViewController alloc] initWithAvAsset:avAsset animateDismiss:YES];
+editVC.editFinishBlock = ^(NSURL * _Nonnull url) {
+    // your code
+};
+editVC.modalPresentationStyle = UIModalPresentationFullScreen;
+[vc showDetailViewController:editVC sender:nil];
+``` 
+
+#### 自定义图片资源
+```
+// 与图片名字保持一致即可
+[ZLPhotoConfiguration default].customImageNames = @["zl_btn_selected"];
+``` 
+
+#### 自定义文案
+```
+[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @["previewCamera": "拍照"];
+``` 
+
+#### 支持light/dark mode颜色定义示例
+```
+if (@available(iOS 13.0, *)) {
+    UIColor *thumbnailBgColor = [UIColor colorWithDynamicProvider:^UIColor * _Nonnull(UITraitCollection * _Nonnull traitCollection) {
+        if (traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark) {
+            return UIColor.blackColor;
+        } else {
+            return UIColor.whiteColor;
+        }
+    }];
+    [ZLPhotoConfiguration default].themeColorDeploy.thumbnailBgColor = thumbnailBgColor;
+}
+```
