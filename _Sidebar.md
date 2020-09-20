@@ -12,6 +12,7 @@
   * [自定义文案](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#自定义文案)
   * [light/dark mode颜色示例](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#支持lightdark-mode颜色定义示例)
 * [OC使用方法](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc))
+  * [混编使用及需要注意的地方](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#如何导入头文件)
   * [部分功能类介绍](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#zlphotoconfiguration)
   * [快速选择](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#快速选择)
   * [直接进入相册选择](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#直接进入相册选择)
