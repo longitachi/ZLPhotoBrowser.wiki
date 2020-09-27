@@ -20,7 +20,7 @@
 
 #### 快速选择
 ```
-ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] init];
+ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
 ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
     // your code
 };
@@ -29,7 +29,7 @@ ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *>
 
 #### 直接进入相册选择
 ```
-ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] init];
+ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
 ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
     // your code
 };
