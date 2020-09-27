@@ -20,20 +20,20 @@
 
 #### 快速选择
 ```
-ZLPhotoPreviewSheet *ac = [[ZLPhotoPreviewSheet alloc] init];
-ac.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] init];
+ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
     // your code
 };
-[ac showPreviewWithAnimate:YES sender:self];
+[ps showPreviewWithAnimate:YES sender:self];
 ``` 
 
 #### 直接进入相册选择
 ```
-ZLPhotoPreviewSheet *ac = [[ZLPhotoPreviewSheet alloc] init];
-ac.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] init];
+ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
     // your code
 };
-[ac showPhotoLibraryWithSender:self];
+[ps showPhotoLibraryWithSender:self];
 ``` 
 
 #### 调用自定义相机
