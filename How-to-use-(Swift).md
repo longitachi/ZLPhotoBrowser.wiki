@@ -17,20 +17,20 @@ ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = .black
 
 #### 快速选择
 ```
-let ac = ZLPhotoPreviewSheet()
-ac.selectImageBlock = { [weak self] (images, assets, isOriginal) in
+let ps = ZLPhotoPreviewSheet()
+ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
     // your code
 }
-ac.showPreview(animate: true, sender: self)
+ps.showPreview(animate: true, sender: self)
 ``` 
 
 #### 直接进入相册选择
 ```
-let ac = ZLPhotoPreviewSheet()
-ac.selectImageBlock = { [weak self] (images, assets, isOriginal) in
+let ps = ZLPhotoPreviewSheet()
+ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
     // your code
 }
-ac.showPhotoLibrary(sender: self)
+ps.showPhotoLibrary(sender: self)
 ``` 
 
 #### 调用自定义相机
@@ -73,10 +73,7 @@ ZLPhotoConfiguration.default().customImageNames = ["zl_btn_selected"]
 
 #### 自定义文案
 ```
-// swift
 ZLPhotoConfiguration.default().customLanguageKeyValue = [.previewCamera: "拍照"] 
-// oc
-[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @["previewCamera": "拍照"]
 ``` 
 
 #### 支持light/dark mode颜色定义示例
