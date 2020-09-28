@@ -3,20 +3,20 @@
 
 #### ZLPhotoConfiguration
 该类为框架配置类，可根据自己需要对各个参数进行配置
-```
+```swift
 // example
 ZLPhotoConfiguration.default().allowSelectVideo = false
 ```
 
 #### ZLPhotoThemeColorDeploy
 该类为框架各个控件颜色配置类，可根据自己需要进行自定义
-```
+```swift
 // example
 ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = .black
 ```
 
 #### 快速选择
-```
+```swift
 let ps = ZLPhotoPreviewSheet()
 ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
     // your code
@@ -25,7 +25,7 @@ ps.showPreview(animate: true, sender: self)
 ``` 
 
 #### 直接进入相册选择
-```
+```swift
 let ps = ZLPhotoPreviewSheet()
 ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
     // your code
@@ -34,7 +34,7 @@ ps.showPhotoLibrary(sender: self)
 ``` 
 
 #### 调用自定义相机
-```Swift
+```swift
 let camera = ZLCustomCamera()
 camera.takeDoneBlock = { [weak self] (image, videoUrl) in
     // your code
@@ -58,7 +58,7 @@ self.showDetailViewController(editVC, sender: nil)
 ``` 
 
 #### 调用编辑视频
-```
+```swift
 // 编辑本地视频
 let fileUrl = URL(fileURLWithPath: "filePath")
 let avAsset = AVAsset(url: fileUrl)
@@ -71,18 +71,18 @@ self.showDetailViewController(editVC, sender: nil)
 ``` 
 
 #### 自定义图片资源
-```
+```swift
 // 与图片名字保持一致即可
 ZLPhotoConfiguration.default().customImageNames = ["zl_btn_selected"]
 ``` 
 
 #### 自定义文案
-```
+```swift
 ZLPhotoConfiguration.default().customLanguageKeyValue = [.previewCamera: "拍照"] 
 ``` 
 
 #### 支持light/dark mode颜色定义示例
-```
+```swift
 if #available(iOS 13.0, *) {
     ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = UIColor.init(dynamicProvider: { (trait) -> UIColor in
         if trait.userInterfaceStyle == .dark {
