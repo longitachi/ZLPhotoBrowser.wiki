@@ -25,4 +25,4 @@ ZLPhotoBrowser是一款轻量级高自定义化照片选择框架。预留给开
 ### 框架支持
  * iOS 10.0
  * Swift 5.x
- * Xcode 11.x
+ * Xcode 12.x
