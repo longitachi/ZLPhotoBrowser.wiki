@@ -44,7 +44,12 @@ self.showDetailViewController(camera, sender: nil)
 
 #### 调用编辑图片
 ```
-let editVC = ZLEditImageViewController(image: image, tools: [.draw, .clip, .mosaic])
+// 设置编辑工具
+ZLPhotoConfiguration.default().editImageTools = [.draw, .clip, .mosaic]
+// 设置裁剪比例
+ZLPhotoConfiguration.default().editImageClipRatios = [.custom, .wh1x1, .wh3x4, .wh16x9, ZLImageClipRatio(title: "9 : 16", whRatio: 9 / 16)]
+
+let editVC = ZLEditImageViewController(image: image)
 editVC.editFinishBlock = { [weak self] (image) in
     // your code
 }
