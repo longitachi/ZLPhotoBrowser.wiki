@@ -34,7 +34,7 @@ ps.showPhotoLibrary(sender: self)
 ``` 
 
 #### 调用自定义相机
-```
+```Swift
 let camera = ZLCustomCamera()
 camera.takeDoneBlock = { [weak self] (image, videoUrl) in
     // your code
@@ -43,7 +43,7 @@ self.showDetailViewController(camera, sender: nil)
 ``` 
 
 #### 调用编辑图片
-```
+```swift
 // 设置编辑工具
 ZLPhotoConfiguration.default().editImageTools = [.draw, .clip, .mosaic]
 // 设置裁剪比例
