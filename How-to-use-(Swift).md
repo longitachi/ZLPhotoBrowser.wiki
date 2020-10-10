@@ -60,11 +60,13 @@ self.showDetailViewController(editVC, sender: nil)
 #### 自定义滤镜
 ```swift
 class CustomFilter {
+
     class func filterMethod(image: UIImage) -> UIImage {
         // 1.创建滤镜
         // 2.对image进行处理
         // 3.返回处理后的图片
     }
+
 }
 
 ZLPhotoConfiguration.default().filters = [ZLFilter(name: "custom", applier: CustomFilter.filterMethod)]
