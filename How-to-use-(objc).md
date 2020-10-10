@@ -58,6 +58,31 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 [vc showDetailViewController:editVC sender:nil];
 ``` 
 
+#### 自定义滤镜
+```objc
+@interface CustomFilter : NSObject
+
++ (UIImage *)filterMethod:(UIImage *)image;
+
+@end
+
+@implementation CustomFilter
+
++ (UIImage *)filterMethod:(UIImage *)image
+{
+    // 1.创建滤镜
+    // 2.对image进行处理
+    // 3.返回处理后的图片
+}
+
+@end
+
+ZLFilter *filter = [[ZLFilter alloc] initWithName:@"custom" applier:^UIImage * _Nonnull(UIImage * _Nonnull image) {
+    return [CustomFilter filterMethod:image];
+}];
+[ZLPhotoConfiguration default].filters = @[filter];
+```
+
 #### 调用编辑视频
 ```objc
 // 编辑本地视频
