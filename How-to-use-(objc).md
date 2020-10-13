@@ -4,8 +4,9 @@
   项目会启动混编，系统会自动生成一个`target-Swfit.h`的类(`target`为你的项目名字)，在需要使用的地方添加`#import "target-Swift.h"`即可
 - 非手动导入的话
 
-  `Podfile` 中需要添加 `use_frameworks!`
-  在需要使用的地方添加 `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`
+  1.`Podfile` 中需要添加 `use_frameworks!`
+  
+  2.在需要使用的地方添加 `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`
 
 > 由于`ZLPhotoConfiguration`中单例方法名`default`与`oc`关键字冲突，所以不能使用点语法调用，必须使用`[ZLPhotoConfiguration default]`进行调用
 
