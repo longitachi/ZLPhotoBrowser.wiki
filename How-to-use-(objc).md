@@ -1,7 +1,7 @@
 ### 如何导入头文件
-* 手动导入的话
+- 手动导入的话
   项目会启动混编，系统会自动生成一个`target-Swfit.h`的类(`target`为你的项目名字)，在需要使用的地方添加`#import "target-Swift.h"`即可
-* 非手动导入的话
+- 非手动导入的话
   `Podfile` 中需要添加 `use_frameworks!`
   在需要使用的地方添加 `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`
 
