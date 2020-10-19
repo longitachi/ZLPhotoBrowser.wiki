@@ -1,16 +1,12 @@
-### 你需要在你app的 `Info.plist` 中添加如下键值对
+### You need to add the following key-value pairs in your app's Info.plist
 ```
-//如果不添加该键值对，则不支持多语言，相册名称默认为英文
+// If you don’t add this key-value pair, multiple languages are not supported, and the album name defaults to English
 Localized resources can be mixed YES
-//或者右键plist文件Open As->Source Code 添加
-<key>CFBundleAllowMixedLocalizations</key>
-<true/>
 
-//相册使用权限描述
 Privacy - Photo Library Usage Description
-//相机使用权限描述
+
 Privacy - Camera Usage Description
-//麦克风使用权限描述
+
 Privacy - Microphone Usage Description
 ```
 
