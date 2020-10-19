@@ -13,7 +13,7 @@
   * [Customize language](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#自定义文案)
   * [Support light/dark mode](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#支持lightdark-mode颜色定义示例)
 * [Objc](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc))
-  * [How to import header](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#如何导入头文件)
+  * [How to import header](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#How-to-import-header)
   * [Class introduce](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#zlphotoconfiguration)
   * [Preview selection](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#快速选择)
   * [Library selection](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#直接进入相册选择)
