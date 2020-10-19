@@ -1,30 +1,31 @@
-### 如何导入头文件
-- 手动导入的话
+### How to import header
+- Manually
 
-  项目会启动混编，系统会自动生成一个`target-Swfit.h`的类(`target`为你的项目名字)，在需要使用的地方添加`#import "target-Swift.h"`即可
-- 非手动导入的话
+  The system will automatically generate a class of `target-Swfit.h` (`target` is your project name), add `#import "target-Swift.h"` where you need to use it.
 
-  1.`Podfile` 中需要添加 `use_frameworks!`
+- Others
+
+  1. Need add `use_frameworks!` in `Podfile`.
   
-  2.在需要使用的地方添加 `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`
+  2. `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`.
 
-> 由于`ZLPhotoConfiguration`中单例方法名`default`与`oc`关键字冲突，所以不能使用点语法调用，必须使用`[ZLPhotoConfiguration default]`进行调用
+> Because the singleton method name `default` in `ZLPhotoConfiguration` conflicts with the `oc` keyword, it cannot be called using dot syntax, and must be called with `[ZLPhotoConfiguration default]`.
 
 #### ZLPhotoConfiguration
-该类为框架配置类，可根据自己需要对各个参数进行配置
+This class is a configuration class for framework, you can configure each parameter according to your needs.
 ```objc
 // example
 [ZLPhotoConfiguration default].allowSelectVideo = NO;
 ```
 
 #### ZLPhotoThemeColorDeploy
-该类为框架各个控件颜色配置类，可根据自己需要进行自定义
+This class is a color configuration class for framework, you can configure each parameter according to your needs.
 ```objc
 // example
 [ZLPhotoConfiguration default].themeColorDeploy.thumbnailBgColor = UIColor.blackColor;
 ```
 
-#### 快速选择
+#### Preview selection
 ```objc
 ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
 ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
@@ -33,7 +34,7 @@ ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *>
 [ps showPreviewWithAnimate:YES sender:self];
 ``` 
 
-#### 直接进入相册选择
+#### Library selection
 ```objc
 ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
 ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
@@ -42,7 +43,7 @@ ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *>
 [ps showPhotoLibraryWithSender:self];
 ``` 
 
-#### 调用自定义相机
+#### Use custom camera
 ```objc
 let camera = ZLCustomCamera()
 camera.takeDoneBlock = { [weak self] (image, videoUrl) in
@@ -51,7 +52,7 @@ camera.takeDoneBlock = { [weak self] (image, videoUrl) in
 [self showDetailViewController:camera sender:nil];
 ``` 
 
-#### 调用编辑图片
+#### Use image editor
 > 由于`swift`中`OptionSet`不支持`@objc`标识符，所以`oc`不能自定义裁剪工具
 ```objc
 [ZLPhotoConfiguration default].editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
@@ -64,7 +65,7 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 [vc showDetailViewController:editVC sender:nil];
 ``` 
 
-#### 自定义滤镜
+#### Provide a custom filter
 ```objc
 @interface CustomFilter : NSObject
 
@@ -76,9 +77,9 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 
 + (UIImage *)filterMethod:(UIImage *)image
 {
-    // 1.创建滤镜
-    // 2.对image进行处理
-    // 3.返回处理后的图片
+    // 1. create filter.
+    // 2. process the image.
+    // 3. return the processed picture.
 }
 
 @end
@@ -89,9 +90,9 @@ ZLFilter *filter = [[ZLFilter alloc] initWithName:@"custom" applier:^UIImage * _
 [ZLPhotoConfiguration default].filters = @[filter];
 ```
 
-#### 调用编辑视频
+#### Use video editor
 ```objc
-// 编辑本地视频
+// edit local file.
 NSURL *fileUrl = [NSURL fileURLWithPath:@"filePath"];
 AVAsset *avAsset = [AVAsset assetWithURL:fileUrl];
 ZLEditVideoViewController *editVC = [[ZLEditVideoViewController alloc] initWithAvAsset:avAsset animateDismiss:YES];
@@ -102,18 +103,18 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 [vc showDetailViewController:editVC sender:nil];
 ``` 
 
-#### 自定义图片资源
+#### Customize images
 ```objc
-// 与图片名字保持一致即可
+// Need to be consistent with the framework image name.
 [ZLPhotoConfiguration default].customImageNames = @[@"zl_btn_selected"];
 ``` 
 
-#### 自定义文案
+#### Customize languages
 ```objc
-[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"拍照"];
+[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"Camera"];
 ``` 
 
-#### 支持light/dark mode颜色定义示例
+#### Support light/dark mode
 ```objc
 if (@available(iOS 13.0, *)) {
     UIColor *thumbnailBgColor = [UIColor colorWithDynamicProvider:^UIColor * _Nonnull(UITraitCollection * _Nonnull traitCollection) {
