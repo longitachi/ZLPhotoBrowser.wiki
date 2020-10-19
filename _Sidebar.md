@@ -1,5 +1,5 @@
 ## Getting Started
-* [Getting Started with ZLPhotoBrowser](https://github.com/longitachi/ZLPhotoBrowser/wiki)
+* [Getting Started with ZLPhotoBrowser](https://github.com/longitachi/ZLPhotoBrowser/wiki/Getting-Started-with-ZLPhotoBrowser)
 * [安装ZLPhotoBrowser](https://github.com/longitachi/ZLPhotoBrowser/wiki/Install-ZLPhotoBrowser)
 * [Swift使用方法](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift))
   * [部分功能类介绍](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#zlphotoconfiguration)
