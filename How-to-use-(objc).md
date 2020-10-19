@@ -65,7 +65,7 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 [vc showDetailViewController:editVC sender:nil];
 ``` 
 
-#### Provide a custom filter
+#### Customize filter
 ```objc
 @interface CustomFilter : NSObject
 
@@ -103,13 +103,13 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 [vc showDetailViewController:editVC sender:nil];
 ``` 
 
-#### Customize images
+#### Customize image resource
 ```objc
 // Need to be consistent with the framework image name.
 [ZLPhotoConfiguration default].customImageNames = @[@"zl_btn_selected"];
 ``` 
 
-#### Customize languages
+#### Customize language
 ```objc
 [ZLPhotoConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"Camera"];
 ``` 
