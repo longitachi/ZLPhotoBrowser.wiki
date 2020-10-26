@@ -12,6 +12,7 @@
   * [Customize image resource](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#Customize-image-resource)
   * [Customize language](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#Customize-language)
   * [Support light/dark mode](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#Support-lightdark-mode)
+  * [Preview PHAsset, local image, local video, network image, network video together](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(Swift)#Preview-PHAsset-local-image-local-video-network-image-network-video-together)
 * [Objc](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc))
   * [How to import header](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#How-to-import-header)
   * [Class introduce](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#zlphotoconfiguration)
