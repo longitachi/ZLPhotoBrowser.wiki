@@ -106,3 +106,34 @@ if #available(iOS 13.0, *) {
     })
 }
 ```
+
+#### Preview PHAsset, local image, local video, network image, network video together
+```swift
+// Must be one of PHAsset, UIImage and URL, framework will filter ohers.
+let datas: [Any] = [...]
+
+let videoSuffixs = ["mp4", "mov", "avi", "rmvb", "rm", "flv", "3gp", "wmv", "vob", "dat", "m4v", "f4v", "mkv"] // and more suffixs
+let vc = ZLImagePreviewController(datas: datas, index: 0, showSelectBtn: true) { (url) -> ZLURLType in
+    if let sf = url.absoluteString.split(separator: ".").last, videoSuffixs.contains(String(sf)) {
+        return .video
+    } else {
+        return .image
+    }
+} urlImageLoader: { (url, imageView, progress, loadFinish) in
+    // Demo used Kingfisher.
+    imageView.kf.setImage(with: url) { (receivedSize, totalSize) in
+        let percentage = (CGFloat(receivedSize) / CGFloat(totalSize))
+        debugPrint("\(percentage)")
+        progress(percentage)
+    } completionHandler: { (_) in
+        loadFinish()
+    }
+}
+
+vc.doneBlock = { (datas) in
+    // your code
+}
+
+vc.modalPresentationStyle = .fullScreen
+self.showDetailViewController(vc, sender: nil)
+```
