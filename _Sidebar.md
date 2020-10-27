@@ -25,4 +25,5 @@
   * [Customize image resource](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#Customize-image-resource)
   * [Customize language](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#Customize-language)
   * [Support light/dark mode](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#Support-lightdark-mode)
+  * [Preview PHAsset, local image, local video, network image, network video together](https://github.com/longitachi/ZLPhotoBrowser/wiki/How-to-use-(objc)#Preview-PHAsset-local-image-local-video-network-image-network-video-together)
 * [Attention](https://github.com/longitachi/ZLPhotoBrowser/wiki/Attention)
