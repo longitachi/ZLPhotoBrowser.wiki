@@ -123,7 +123,6 @@ let vc = ZLImagePreviewController(datas: datas, index: 0, showSelectBtn: true) {
     // Demo used Kingfisher.
     imageView.kf.setImage(with: url) { (receivedSize, totalSize) in
         let percentage = (CGFloat(receivedSize) / CGFloat(totalSize))
-        debugPrint("\(percentage)")
         progress(percentage)
     } completionHandler: { (_) in
         loadFinish()
