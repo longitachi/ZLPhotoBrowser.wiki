@@ -127,3 +127,33 @@ if (@available(iOS 13.0, *)) {
     [ZLPhotoConfiguration default].themeColorDeploy.thumbnailBgColor = thumbnailBgColor;
 }
 ```
+
+#### Preview
+```objc
+// Must be one of PHAsset, UIImage and URL, framework will filter ohers.
+NSArray *datas = @[...];
+NSArray *videoSuffixs = @[@"mp4", @"mov", @"avi", @"rmvb", @"rm", @"flv", @"3gp", @"wmv", @"vob", @"dat", @"m4v", @"f4v", @"mkv"];
+
+ZLImagePreviewController *vc = [[ZLImagePreviewController alloc] initWithDatas:datas index:0 showSelectBtn:YES urlType:^enum ZLURLType(NSURL * _Nonnull url) {
+    NSString *format = [url.absoluteString componentsSeparatedByString:@"."].lastObject;
+    if ([videoSuffixs containsObject:format]) {
+        return ZLURLTypeVideo;
+    } else {
+        return ZLURLTypeImage;
+    }
+} urlImageLoader:^(NSURL * _Nonnull url, UIImageView * _Nonnull imageView, void (^ _Nonnull progress)(CGFloat), void (^ _Nonnull loadFinish)(void)) {
+    [imageView sd_setImageWithURL:url placeholderImage:nil options:0 progress:^(NSInteger receivedSize, NSInteger expectedSize, NSURL * _Nullable targetURL) {
+        CGFloat percentage = (CGFloat)receivedSize / (CGFloat)expectedSize;
+        progress(percentage);
+    } completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+        loadFinish();
+    }];
+}];
+
+vc.doneBlock = ^(NSArray * _Nonnull datas) {
+    // your code
+};
+
+vc.modalPresentationStyle = UIModalPresentationFullScreen;
+[self showDetailViewController:vc sender:nil];
+```
