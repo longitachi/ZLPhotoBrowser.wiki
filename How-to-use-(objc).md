@@ -128,7 +128,7 @@ if (@available(iOS 13.0, *)) {
 }
 ```
 
-#### Preview
+#### Preview PHAsset, local image, local video, network image, network video together
 ```objc
 // Must be one of PHAsset, UIImage and URL, framework will filter ohers.
 NSArray *datas = @[...];
