@@ -54,6 +54,7 @@ editVC.editFinishBlock = { [weak self] (image) in
 editVC.modalPresentationStyle = .fullScreen
 self.showDetailViewController(editVC, sender: nil)
 ``` 
+
 - About image sticker
 
 You must provide a view that implements ZLImageStickerContainerDelegate.
