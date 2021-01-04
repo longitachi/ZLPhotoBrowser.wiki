@@ -55,6 +55,7 @@ editVC.modalPresentationStyle = .fullScreen
 self.showDetailViewController(editVC, sender: nil)
 ``` 
 - About image sticker
+
 You must provide a view that implements ZLImageStickerContainerDelegate.
 See this [Demo](https://github.com/longitachi/ZLPhotoBrowser/blob/master/Example/Example/ImageStickerContainerView.swift)
 ```
