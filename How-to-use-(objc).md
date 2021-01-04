@@ -53,7 +53,7 @@ camera.takeDoneBlock = { [weak self] (image, videoUrl) in
 ``` 
 
 #### Use image editor
-> 由于`swift`中`OptionSet`不支持`@objc`标识符，所以`oc`不能自定义裁剪工具
+> Because Objective-C array can't contain Enum styles, so this property is invalid in Objective-C.
 ```objc
 [ZLPhotoConfiguration default].editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
 
