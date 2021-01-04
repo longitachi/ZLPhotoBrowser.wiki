@@ -58,7 +58,7 @@ self.showDetailViewController(editVC, sender: nil)
 - About image sticker
 
 You must provide a view that implements ZLImageStickerContainerDelegate.
-See this [Demo](https://github.com/longitachi/ZLPhotoBrowser/blob/master/Example/Example/ImageStickerContainerView.swift)
+See this [Demo](https://github.com/longitachi/ZLPhotoBrowser/blob/master/Example/Example/ImageStickerContainerView.swift).
 ```
 @objc public var imageStickerContainerView: (UIView & ZLImageStickerContainerDelegate)? = nil
 ```
