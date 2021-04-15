@@ -138,7 +138,7 @@ if (@available(iOS 13.0, *)) {
 
 #### Preview PHAsset, local image, local video, network image, network video together
 ```objc
-// Must be one of PHAsset, UIImage and URL, framework will filter ohers.
+// Must be one of PHAsset, UIImage and URL, framework will filter others.
 NSArray *datas = @[...];
 NSArray *videoSuffixs = @[@"mp4", @"mov", @"avi", @"rmvb", @"rm", @"flv", @"3gp", @"wmv", @"vob", @"dat", @"m4v", @"f4v", @"mkv"];
 
