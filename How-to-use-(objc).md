@@ -45,10 +45,18 @@ ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *>
 
 #### Use custom camera
 ```objc
-let camera = ZLCustomCamera()
-camera.takeDoneBlock = { [weak self] (image, videoUrl) in
-    // your code
-}
+ZLCameraConfiguration *cameraConfig = [ZLPhotoConfiguration default].cameraConfiguration;
+// All properties of the camera configuration have default value
+cameraConfig.sessionPreset = CaptureSessionPresetHd1920x1080;
+cameraConfig.focusMode = FocusModeContinuousAutoFocus;
+cameraConfig.exposureMode = ExposureModeContinuousAutoExposure;
+cameraConfig.flashMode = FlashModeOff;
+cameraConfig.videoExportType = VideoExportTypeMov;
+
+ZLCustomCamera *camera = [[ZLCustomCamera alloc] init];
+camera.takeDoneBlock = ^(UIImage * _Nullable image, NSURL * _Nullable videoUrl) {
+    
+};
 [self showDetailViewController:camera sender:nil];
 ``` 
 
