@@ -33,6 +33,14 @@ ps.showPhotoLibrary(sender: self)
 
 #### Use custom camera
 ```swift
+let cameraConfig = ZLPhotoConfiguration.default().cameraConfiguration
+// All properties of the camera configuration have default value
+cameraConfig.sessionPreset = .hd1920x1080
+cameraConfig.focusMode = .continuousAutoFocus
+cameraConfig.exposureMode = .continuousAutoExposure
+cameraConfig.flashMode = .off
+cameraConfig.videoExportType = .mov
+
 let camera = ZLCustomCamera()
 camera.takeDoneBlock = { [weak self] (image, videoUrl) in
     // your code
