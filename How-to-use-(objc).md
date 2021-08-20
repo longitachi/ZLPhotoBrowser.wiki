@@ -63,7 +63,7 @@ camera.takeDoneBlock = ^(UIImage * _Nullable image, NSURL * _Nullable videoUrl) 
 #### Use image editor
 > Because Objective-C array can't contain Enum styles, so this property is invalid in Objective-C.
 ```objc
-[ZLPhotoConfiguration default].editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
+[ZLPhotoConfiguration default].editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.circle, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
 
 ZLEditImageViewController *editVC = [[ZLEditImageViewController alloc] initWithImage:image editModel:nil];
 editVC.editFinishBlock = ^(UIImage * _Nonnull image, ZLEditImageModel * _Nonnull editModel) {
