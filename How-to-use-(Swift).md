@@ -50,10 +50,14 @@ self.showDetailViewController(camera, sender: nil)
 
 #### Use image editor
 ```swift
-// config edit tools
-ZLPhotoConfiguration.default().editImageTools = [.draw, .clip, .imageSticker, .textSticker, .mosaic, .filter]
-// config crop ratios
-ZLPhotoConfiguration.default().editImageClipRatios = [.custom, .circle, .wh1x1, .wh3x4, .wh16x9, ZLImageClipRatio(title: "1 : 2", whRatio: 1 / 2)]
+// configuration of image editor
+let editImageConfiguration = ZLPhotoConfiguration.default().editImageConfiguration
+editImageConfiguration
+    .tools([.draw, .clip, .imageSticker, .textSticker, .mosaic, .filter, .adjust])
+    .clipRatios([.custom, .circle, .wh1x1, .wh3x4, .wh16x9, ZLImageClipRatio(title: "1 : 2", whRatio: 1 / 2)])
+        
+ZLPhotoConfiguration.default()
+    .editImageConfiguration(editImageConfiguration)
 
 let editVC = ZLEditImageViewController(image: image)
 editVC.editFinishBlock = { [weak self] (image) in
