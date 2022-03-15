@@ -7,7 +7,7 @@
 
   1. Need add `use_frameworks!` in `Podfile`.
   
-  2. `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`.
+  2. `@import ZLPhotoBrowser;` or `#import <ZLPhotoBrowser/ZLPhotoBrowser-Swift.h>`.
 
 > Because the singleton method name `default` in `ZLPhotoConfiguration` conflicts with the `oc` keyword, it cannot be called using dot syntax, and must be called with `[ZLPhotoConfiguration default]`.
 
