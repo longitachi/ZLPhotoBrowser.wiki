@@ -10,7 +10,7 @@ ZLPhotoConfiguration.default().allowSelectVideo = false
 This class is a color configuration class for framework, you can configure each parameter according to your needs.
 ```swift
 // example
-ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = .black
+ZLPhotoUIConfiguration.default().thumbnailBgColor = .black
 ```
 
 #### Preview selection
