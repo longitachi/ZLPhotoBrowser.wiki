@@ -16,7 +16,7 @@ ZLPhotoUIConfiguration.default().thumbnailBgColor = .black
 #### Preview selection
 ```swift
 let ps = ZLPhotoPreviewSheet()
-ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
+ps.selectImageBlock = { [weak self] results, assets, isOriginal in
     // your code
 }
 ps.showPreview(animate: true, sender: self)
@@ -25,7 +25,7 @@ ps.showPreview(animate: true, sender: self)
 #### Library selection
 ```swift
 let ps = ZLPhotoPreviewSheet()
-ps.selectImageBlock = { [weak self] (images, assets, isOriginal) in
+ps.selectImageBlock = { [weak self] results, isOriginal in
     // your code
 }
 ps.showPhotoLibrary(sender: self)
@@ -42,7 +42,7 @@ cameraConfig.flashMode = .off
 cameraConfig.videoExportType = .mov
 
 let camera = ZLCustomCamera()
-camera.takeDoneBlock = { [weak self] (image, videoUrl) in
+camera.takeDoneBlock = { [weak self] image, videoUrl in
     // your code
 }
 self.showDetailViewController(camera, sender: nil)
@@ -50,6 +50,10 @@ self.showDetailViewController(camera, sender: nil)
 
 #### Use image editor
 ```swift
+// configuration UI
+ZLPhotoUIConfiguration.default()
+    .navBarColor(.white)
+
 // configuration of image editor
 let editImageConfiguration = ZLPhotoConfiguration.default().editImageConfiguration
 editImageConfiguration
@@ -60,7 +64,7 @@ ZLPhotoConfiguration.default()
     .editImageConfiguration(editImageConfiguration)
 
 let editVC = ZLEditImageViewController(image: image)
-editVC.editFinishBlock = { [weak self] (image) in
+editVC.editFinishBlock = { [weak self] image in
     // your code
 }
 editVC.modalPresentationStyle = .fullScreen
@@ -79,13 +83,11 @@ See this [Demo](https://github.com/longitachi/ZLPhotoBrowser/blob/master/Example
 #### Customize filter
 ```swift
 class CustomFilter {
-
     class func filterMethod(image: UIImage) -> UIImage {
         // 1. create filter.
         // 2. process the image.
         // 3. return the processed picture.
     }
-
 }
 
 ZLPhotoConfiguration.default().filters = [ZLFilter(name: "custom", applier: CustomFilter.filterMethod)]
@@ -97,7 +99,7 @@ ZLPhotoConfiguration.default().filters = [ZLFilter(name: "custom", applier: Cust
 let fileUrl = URL(fileURLWithPath: "filePath")
 let avAsset = AVAsset(url: fileUrl)
 let editVC = ZLEditVideoViewController(avAsset: avAsset, animateDismiss: true)
-editVC.editFinishBlock = { (url) in
+editVC.editFinishBlock = { url in
     // your code
 }
 editVC.modalPresentationStyle = .fullScreen
@@ -108,6 +110,8 @@ self.showDetailViewController(editVC, sender: nil)
 ```swift
 // Need to be consistent with the framework image name.
 ZLPhotoConfiguration.default().customImageNames = ["zl_btn_selected"]
+// or
+ZLPhotoConfiguration.default().customImageForKey = ["zl_btn_selected": UIImage(named: "")]
 ``` 
 
 #### Customize language
@@ -118,7 +122,7 @@ ZLPhotoConfiguration.default().customLanguageKeyValue = [.previewCamera: "Camera
 #### Support light/dark mode
 ```swift
 if #available(iOS 13.0, *) {
-    ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = UIColor.init(dynamicProvider: { (trait) -> UIColor in
+    ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = UIColor.init(dynamicProvider: { trait -> UIColor in
         if trait.userInterfaceStyle == .dark {
             return .black
         } else {
@@ -134,13 +138,13 @@ if #available(iOS 13.0, *) {
 let datas: [Any] = [...]
 
 let videoSuffixs = ["mp4", "mov", "avi", "rmvb", "rm", "flv", "3gp", "wmv", "vob", "dat", "m4v", "f4v", "mkv"] // and more suffixs
-let vc = ZLImagePreviewController(datas: datas, index: 0, showSelectBtn: true) { (url) -> ZLURLType in
+let vc = ZLImagePreviewController(datas: datas, index: 0, showSelectBtn: true) { url -> ZLURLType in
     if let sf = url.absoluteString.split(separator: ".").last, videoSuffixs.contains(String(sf)) {
         return .video
     } else {
         return .image
     }
-} urlImageLoader: { (url, imageView, progress, loadFinish) in
+} urlImageLoader: { url, imageView, progress, loadFinish in
     // Demo used Kingfisher.
     imageView.kf.setImage(with: url) { (receivedSize, totalSize) in
         let percentage = (CGFloat(receivedSize) / CGFloat(totalSize))
@@ -150,7 +154,7 @@ let vc = ZLImagePreviewController(datas: datas, index: 0, showSelectBtn: true) {
     }
 }
 
-vc.doneBlock = { (datas) in
+vc.doneBlock = { datas in
     // your code
 }
 
