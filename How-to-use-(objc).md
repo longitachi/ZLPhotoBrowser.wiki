@@ -28,7 +28,10 @@ This class is a color configuration class for framework, you can configure each 
 #### Preview selection
 ```objc
 ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
-ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+//or
+ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithResults:@[]];
+
+ps.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
     // your code
 };
 [ps showPreviewWithAnimate:YES sender:self];
@@ -37,7 +40,7 @@ ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *>
 #### Library selection
 ```objc
 ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
-ps.selectImageBlock = ^(NSArray<UIImage *> * _Nonnull images, NSArray<PHAsset *> * _Nonnull assets, BOOL isOriginal) {
+ps.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
     // your code
 };
 [ps showPhotoLibraryWithSender:self];
