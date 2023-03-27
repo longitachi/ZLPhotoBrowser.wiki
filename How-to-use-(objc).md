@@ -18,11 +18,11 @@ This class is a configuration class for framework, you can configure each parame
 [ZLPhotoConfiguration default].allowSelectVideo = NO;
 ```
 
-#### ZLPhotoThemeColorDeploy
-This class is a color configuration class for framework, you can configure each parameter according to your needs.
+#### ZLPhotoUIConfiguration
+This class is used to configure the framework UI style, including colors, languages, images, etc.
 ```objc
 // example
-[ZLPhotoConfiguration default].themeColorDeploy.thumbnailBgColor = UIColor.blackColor;
+[ZLPhotoUIConfiguration default].themeColor = UIColor.blackColor;
 ```
 
 #### Preview selection
@@ -66,7 +66,7 @@ camera.takeDoneBlock = ^(UIImage * _Nullable image, NSURL * _Nullable videoUrl) 
 #### Use image editor
 > Because Objective-C array can't contain Enum styles, so this property is invalid in Objective-C.
 ```objc
-[ZLPhotoConfiguration default].editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.circle, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
+[ZLPhotoConfiguration default].editImageConfiguration.editImageClipRatios = @[ZLImageClipRatio.custom, ZLImageClipRatio.circle, ZLImageClipRatio.wh1x1, ZLImageClipRatio.wh3x4, ZLImageClipRatio.wh16x9, [[ZLImageClipRatio alloc] initWithTitle:@"1 : 2" whRatio:1.0 / 2.0]];
 
 ZLEditImageViewController *editVC = [[ZLEditImageViewController alloc] initWithImage:image editModel:nil];
 editVC.editFinishBlock = ^(UIImage * _Nonnull image, ZLEditImageModel * _Nonnull editModel) {
@@ -106,7 +106,7 @@ See this [Demo](https://github.com/longitachi/ZLPhotoBrowser/blob/master/Example
 ZLFilter *filter = [[ZLFilter alloc] initWithName:@"custom" applier:^UIImage * _Nonnull(UIImage * _Nonnull image) {
     return [CustomFilter filterMethod:image];
 }];
-[ZLPhotoConfiguration default].filters = @[filter];
+[ZLPhotoConfiguration default].editImageConfiguration.filters = @[filter];
 ```
 
 #### Use video editor
@@ -125,12 +125,12 @@ editVC.modalPresentationStyle = UIModalPresentationFullScreen;
 #### Customize image resource
 ```objc
 // Need to be consistent with the framework image name.
-[ZLPhotoConfiguration default].customImageNames = @[@"zl_btn_selected"];
+[ZLPhotoUIConfiguration default].customImageNames = @[@"zl_btn_selected"];
 ``` 
 
 #### Customize language
 ```objc
-[ZLPhotoConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"Camera"];
+[ZLPhotoUIConfiguration default].customLanguageKeyValue_objc = @[@"previewCamera": @"Camera"];
 ``` 
 
 #### Support light/dark mode
