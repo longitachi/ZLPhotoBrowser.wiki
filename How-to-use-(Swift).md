@@ -6,11 +6,13 @@ This class is a configuration class for framework, you can configure each parame
 ZLPhotoConfiguration.default().allowSelectVideo = false
 ```
 
-#### ZLPhotoThemeColorDeploy
-This class is a color configuration class for framework, you can configure each parameter according to your needs.
+#### ZLPhotoUIConfiguration
+This class is used to configure the framework UI style, including colors, languages, images, etc.
 ```swift
 // example
-ZLPhotoUIConfiguration.default().thumbnailBgColor = .black
+ZLPhotoUIConfiguration.default()
+    .themeColor(.black)
+    .indexLabelBgColor(.black)
 ```
 
 #### Preview selection
