@@ -33,13 +33,11 @@ ps.showPhotoLibrary(sender: self)
 
 #### Use custom camera
 ```swift
-let cameraConfig = ZLPhotoConfiguration.default().cameraConfiguration
-// All properties of the camera configuration have default value
-cameraConfig.sessionPreset = .hd1920x1080
-cameraConfig.focusMode = .continuousAutoFocus
-cameraConfig.exposureMode = .continuousAutoExposure
-cameraConfig.flashMode = .off
-cameraConfig.videoExportType = .mov
+ZLPhotoConfiguration.default()
+    .cameraConfiguration
+    .allowRecordVideo(false)
+    .allowSwitchCamera(false)
+    .showFlashSwitch(true)
 
 let camera = ZLCustomCamera()
 camera.takeDoneBlock = { [weak self] image, videoUrl in
@@ -50,18 +48,11 @@ self.showDetailViewController(camera, sender: nil)
 
 #### Use image editor
 ```swift
-// configuration UI
-ZLPhotoUIConfiguration.default()
-    .navBarColor(.white)
-
 // configuration of image editor
-let editImageConfiguration = ZLPhotoConfiguration.default().editImageConfiguration
-editImageConfiguration
+ZLPhotoConfiguration.default()
+    .editImageConfiguration
     .tools([.draw, .clip, .imageSticker, .textSticker, .mosaic, .filter, .adjust])
     .clipRatios([.custom, .circle, .wh1x1, .wh3x4, .wh16x9, ZLImageClipRatio(title: "1 : 2", whRatio: 1 / 2)])
-        
-ZLPhotoConfiguration.default()
-    .editImageConfiguration(editImageConfiguration)
 
 let editVC = ZLEditImageViewController(image: image)
 editVC.editFinishBlock = { [weak self] image in
@@ -90,7 +81,9 @@ class CustomFilter {
     }
 }
 
-ZLPhotoConfiguration.default().filters = [ZLFilter(name: "custom", applier: CustomFilter.filterMethod)]
+ZLPhotoConfiguration.default()
+    .editImageConfiguration
+    .filters([ZLFilter(name: "custom", applier: CustomFilter.filterMethod)])
 ```
 
 #### Use video editor
@@ -109,20 +102,23 @@ self.showDetailViewController(editVC, sender: nil)
 #### Customize image resource
 ```swift
 // Need to be consistent with the framework image name.
-ZLPhotoConfiguration.default().customImageNames = ["zl_btn_selected"]
+ZLPhotoUIConfiguration.default()
+    .customImageNames(["zl_btn_selected"])
 // or
-ZLPhotoConfiguration.default().customImageForKey = ["zl_btn_selected": UIImage(named: "")]
+ZLPhotoUIConfiguration.default()
+    .customImageForKey(["zl_btn_selected": UIImage(named: "")])
 ``` 
 
 #### Customize language
 ```swift
-ZLPhotoConfiguration.default().customLanguageKeyValue = [.previewCamera: "Camera"]
+ZLPhotoUIConfiguration.default()
+    .customLanguageKeyValue([.previewCamera: "Camera"])
 ``` 
 
 #### Support light/dark mode
 ```swift
 if #available(iOS 13.0, *) {
-    ZLPhotoConfiguration.default().themeColorDeploy.thumbnailBgColor = UIColor.init(dynamicProvider: { trait -> UIColor in
+    ZLPhotoUIConfiguration.default().thumbnailBgColor = UIColor.init(dynamicProvider: { trait -> UIColor in
         if trait.userInterfaceStyle == .dark {
             return .black
         } else {
