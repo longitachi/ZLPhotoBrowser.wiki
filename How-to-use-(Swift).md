@@ -17,20 +17,20 @@ ZLPhotoUIConfiguration.default()
 
 #### Preview selection
 ```swift
-let ps = ZLPhotoPreviewSheet()
-ps.selectImageBlock = { [weak self] results, assets, isOriginal in
+let picker = ZLPhotoPicker()
+picker.selectImageBlock = { [weak self] results, assets, isOriginal in
     // your code
 }
-ps.showPreview(animate: true, sender: self)
+picker.showPreview(animate: true, sender: self)
 ``` 
 
 #### Library selection
 ```swift
-let ps = ZLPhotoPreviewSheet()
-ps.selectImageBlock = { [weak self] results, isOriginal in
+let picker = ZLPhotoPicker()
+picker.selectImageBlock = { [weak self] results, isOriginal in
     // your code
 }
-ps.showPhotoLibrary(sender: self)
+picker.showPhotoLibrary(sender: self)
 ``` 
 
 #### Use custom camera
