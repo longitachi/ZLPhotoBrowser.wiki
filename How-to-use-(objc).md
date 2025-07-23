@@ -27,23 +27,23 @@ This class is used to configure the framework UI style, including colors, langua
 
 #### Preview selection
 ```objc
-ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
+ZLPhotoPicker *picker = [[ZLPhotoPicker alloc] initWithSelectedAssets:@[]];
 //or
-ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithResults:@[]];
+ZLPhotoPicker *picker = [[ZLPhotoPicker alloc] initWithResults:@[]];
 
-ps.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
+picker.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
     // your code
 };
-[ps showPreviewWithAnimate:YES sender:self];
+[picker showPreviewWithAnimate:YES sender:self];
 ``` 
 
 #### Library selection
 ```objc
-ZLPhotoPreviewSheet *ps = [[ZLPhotoPreviewSheet alloc] initWithSelectedAssets:@[]];
-ps.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
+ZLPhotoPicker *picker = [[ZLPhotoPicker alloc] initWithSelectedAssets:@[]];
+picker.selectImageBlock = ^(NSArray<ZLResultModel *> * _Nonnull results, BOOL isOriginal) {
     // your code
 };
-[ps showPhotoLibraryWithSender:self];
+[picker showPhotoLibraryWithSender:self];
 ``` 
 
 #### Use custom camera
